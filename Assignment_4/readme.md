@@ -97,6 +97,40 @@ The final exploration showed that the second floor consistently had higher occup
 - I implemented this in the Dash callback itself. If both floors are selected, the difference plot will be displayed in the usual manner, but if just one floor is selected, then the plot will display a message requesting that both floors be selected.
 - This helped ensure logical consistency in the coordinated interaction.
 
+### Evidence
+- For challenge 1:
+```bash
+conda create -n cs424_a4 python=3.12 -y
+conda activate cs424_a4
+pip install numpy pandas plotly dash
+```
+
+- For challenge 2:
+```python
+if "first" in floors and "second" in floors:
+    disparity_chart = px.bar(
+        disparity,
+        x = "date",
+        y = "disparity",
+        title = "Occupancy Disparity Between Floors",
+        labels = {
+            "date": "Date",
+            "disparity": "Difference in occupants"
+        },
+        text = "disparity"
+    )
+else:
+    disparity_chart = px.bar(title = "Occupancy Disparity Between Floors")
+    disparity_chart.add_annotation(
+        text = "Select both floors to view disparity",
+        x = 0.5,
+        y = 0.5,
+        showarrow = False,
+        xref = "paper",
+        yref = "paper"
+    )
+```
+
 ### Individual Contribution
 
 - This was an individual assignment. The data gathering, data processing, visualization design, Assignment 3 evaluation, Dash implementation, analysis, and report writing were done by me.
