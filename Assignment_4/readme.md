@@ -101,5 +101,24 @@ The final exploration showed that the second floor consistently had higher occup
 
 - This was an individual assignment. The data gathering, data processing, visualization design, Assignment 3 evaluation, Dash implementation, analysis, and report writing were done by me.
 
-## Task 5: Extra credit
+## Task 5: Extra credit - Interaction Analyzer
+
+![Extra credit](figures/extra_credit.png)
+
+I have included an interactive tool to analyze the difference between two days for comparing the occupancy changes. This tool computes the absolute, percentage, and floor difference changes. The selected days are also highlighted in the occupancy chart.
+
+### Analytical example
+
+For example, comparing 9/21 with 9/25:
+
+First floor: 53 → 32, a decrease of 21 occupants (39.6%).
+Second floor: 387 → 285, a decrease of 102 occupants (26.4%).
+Floor disparity: 334 → 253, a decrease of 81 occupants.
+
+This shows that the second floor had a larger absolute decrease, while the first floor had a larger percentage decrease. The analyzer makes this comparison easier without manual calculation.
+
+### Limitation
+
+The analyzer only compares the observations available in the dataset. Since the dataset contains only five days, the results should not be treated as predictions or general occupancy trends.
+
 
