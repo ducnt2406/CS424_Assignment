@@ -9,9 +9,9 @@
 I developed a visual analytics dashboard using Plotly Dash. The interface combines multiple views of the library occupancy data and allows the user to explore them using the same controls.
 
 The dashboard contains three visualizations:
-- Occupancy Across Days: a line chart showing how occupancy changed across the five collection days.
-- Occupancy Disparity Between Floors: a bar chart showing the occupancy difference between the first and second floors for each day.
-- Occupancy and Noise Level: a scatter plot showing the relationship between occupancy and recorded noise level.
+- Occupancy across days: a line chart showing how occupancy changed across the five collection days.
+- Occupancy disparity: a bar chart showing the occupancy difference between the first and second floors for each day.
+- Occupancy and noise level: a scatter plot showing the relationship between occupancy and recorded noise level.
 
 ### Interactions
 
@@ -21,8 +21,8 @@ The charts also provide details on demand through Plotly hover information. User
 
 ### Coordinated interaction
 
-The controls are coordinated across the interface. Changing the selected metric or floors updates multiple visualizations at the same time. This allows the views to work together instead of acting as independent charts.
-This is new functionality compared with Assignment 3, where the interaction mainly switched the metric shown in a single visualization.
+The controls are synced across the entire interface. Switching the chosen metric or floors causes several visualizations to be modified simultaneously. This makes it possible for the views to collaborate rather than being separate visualizations.
+This is an addition of a new feature when compared with the functionality of Assignment 3.
 
 ### Refinement
 
@@ -63,4 +63,43 @@ The final interface also adds coordinated filtering and hover details to make co
 
 ### Question the data could not resolve
 
-The data cannot determine whether higher occupancy consistently causes higher noise. There are too few observations, the noise measure is subjective, and the two floors have different noise categories.
+It is not possible for the data to show whether increased occupancy is always related to increased noise. There are insufficient number of observations, the noise index being subjective, and noise types varying on two floors.
+
+## Task 3: Document the Evolution of the Project
+
+### Questions and data
+
+In Assignment 1, I looked at the differences in occupancy between floor one and two, daily occupancy trends, and the connection between occupancy and noise. The limited data and the subjective nature of measuring noise later proved that there were some things that could not be answered with certainty.
+
+### Visualization design
+
+The project began by sketching bar, line, and noise charts. Assignment 2 involved experimenting with various types of charts, as well as introducing the occupancy index for comparing relative patterns. Assignment 3 involved comparing static and interactive charts. The final Assignment 4 dashboard consists of the line chart, noise chart, and the new occupancy disparity chart.
+
+### Evaluation
+
+Assignment 3 revealed that there was no significant increase in speed or accuracy with the interactive method. In addition to this, disparity questions are more difficult and require more calculation. This is why in the final dashboard, we include direct disparity chart, hover information, and coordinated controls.
+
+### Findings
+
+The final exploration showed that the second floor consistently had higher occupancy, both floors declined by Friday, and higher second-floor occupancy appeared to be associated with higher noise. However, the small dataset was not enough to establish a strong relationship between occupancy and noise.
+
+## Task 4: Development Process and Individual Contributions
+
+### Technical Challenge 1: Python environment issue
+
+- In trying to set up Dash, my current Conda environment did not work as NumPy had an error of "_multiarray_umath" while loading. Rather than making changes to my current environment, I have made a new Conda environment and have added just those packages that I require for Assignment 4, which are NumPy, pandas, Plotly, and Dash. Following this, my application started working fine.
+- It became clear to me that having a different environment makes things easy and avoids any kind of conflict of dependencies.
+
+
+### Technical Challenge 2: Coordinating the dashboard views
+
+- Another challenge was keeping the visualizations consistent when the user changed the floor filter. The disparity chart requires both floors, while the other charts can display only one floor.
+- I implemented this in the Dash callback itself. If both floors are selected, the difference plot will be displayed in the usual manner, but if just one floor is selected, then the plot will display a message requesting that both floors be selected.
+- This helped ensure logical consistency in the coordinated interaction.
+
+### Individual Contribution
+
+- This was an individual assignment. The data gathering, data processing, visualization design, Assignment 3 evaluation, Dash implementation, analysis, and report writing were done by me.
+
+
+
