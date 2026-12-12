@@ -101,5 +101,5 @@ The final exploration showed that the second floor consistently had higher occup
 
 - This was an individual assignment. The data gathering, data processing, visualization design, Assignment 3 evaluation, Dash implementation, analysis, and report writing were done by me.
 
-
+## Task 5: Extra credit
 
